@@ -1,6 +1,12 @@
 import re
-import requests
 from datetime import datetime, timezone, timedelta
+
+try:
+    from curl_cffi import requests as http_client
+    USE_CURL_CFFI = True
+except ImportError:
+    import requests as http_client
+    USE_CURL_CFFI = False
 
 VN_TZ = timezone(timedelta(hours=7))
 BASE_URL = "https://banhdatv.live"
@@ -13,23 +19,39 @@ HEADERS = {
     "Origin": BASE_URL,
 }
 
+
+def create_session():
+    if USE_CURL_CFFI:
+        return http_client.Session(impersonate="chrome124")
+    s = http_client.Session()
+    s.headers.update(HEADERS)
+    return s
+
+
+def fetch_get(session, url):
+    if USE_CURL_CFFI:
+        return session.get(url, headers=HEADERS, timeout=20)
+    return session.get(url, timeout=20)
+
+
 def get_calendar_data(session):
     api_url = f"{BASE_URL}/api/calendar/v1/live?scope=home"
-    res = session.get(api_url, timeout=15)
+    res = fetch_get(session, api_url)
     print(f"API status: {res.status_code}")
 
     if res.status_code != 200 or "fixture_patches" not in res.text:
-        home_res = session.get(BASE_URL, timeout=15)
+        home_res = fetch_get(session, BASE_URL)
         print(f"Home status: {home_res.status_code}")
         gen_match = re.search(r'"generation"\s*:\s*"([a-f0-9]{64})"', home_res.text)
         if gen_match:
             generation = gen_match.group(1)
             api_url = f"{BASE_URL}/api/calendar/v1/live?scope=home&generation={generation}"
-            res = session.get(api_url, timeout=15)
+            res = fetch_get(session, api_url)
             print(f"Retry with generation status: {res.status_code}")
 
     res.raise_for_status()
     return res.json()
+
 
 def format_kickoff(kickoff_utc):
     if not kickoff_utc:
@@ -40,19 +62,19 @@ def format_kickoff(kickoff_utc):
     except Exception:
         return ""
 
+
 def main():
     m3u_lines = [
         "#EXTM3U",
-        f"#EXTM3U-UPDATED: {datetime.now(VN_TZ).strftime('%Y-%m-%d %H:%M:%S')} (GMT+7)"
+        f"#EXTM3U-UPDATED: {datetime.now(VN_TZ).strftime('%Y-%m-%d %H:%M:%S')} (GMT+7)",
     ]
     count = 0
 
     try:
-        session = requests.Session()
-        session.headers.update(HEADERS)
+        session = create_session()
         data = get_calendar_data(session)
         fixtures = data.get("fixture_patches") or data.get("fixtures") or []
-        print(f"Tổng số fixture nhận được: {len(fixtures)}")
+        print(f"Tong so fixture nhan duoc: {len(fixtures)}")
 
         for item in fixtures:
             media = item.get("media") or {}
@@ -71,8 +93,27 @@ def main():
             badge_path = item.get("home_badge_url") or ""
             logo = badge_path if badge_path.startswith("http") else (f"{BASE_URL}{badge_path}" if badge_path else "")
 
-            prefix = f"[LIVE {clock}]" if status == "live" and clock else (f"[LIVE]" if status == "live" else f"[{kickoff}]")
-            channel_name = f"{prefix} {home} vs {away}".strip()
+            if status == "live" and clock:
+                prefix = f"[LIVE {clock}]"
+            elif status == "live":
+                prefix = "[LIVE]"
+            else:
+                prefix = f"[{kickoff}]"
 
-            m3u_lines.append(f'#EXTINF:-1 tvg-logo="{logo}" group-title="{league}",
-            
+            channel_name = f"{prefix} {home} vs {away}".strip()
+            extinf = f'#EXTINF:-1 tvg-logo="{logo}" group-title="{league}",{channel_name}'
+            m3u_lines.append(extinf)
+            m3u_lines.append(stream_url)
+            count += 1
+    except Exception as e:
+        print(f"Loi khi cao du lieu: {e}")
+
+    with open("banhdatv.m3u", "w", encoding="utf-8") as f:
+        f.write("\n".join(m3u_lines))
+
+    print(f"Da ghi banhdatv.m3u voi {count} kenh.")
+
+
+if __name__ == "__main__":
+    main()
+    
