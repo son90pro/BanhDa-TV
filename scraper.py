@@ -1,4 +1,3 @@
-import json
 import re
 from datetime import datetime, timezone, timedelta
 
@@ -11,7 +10,6 @@ except ImportError:
 
 VN_TZ = timezone(timedelta(hours=7))
 BASE_URL = "https://banhdatv.live"
-# Link chờ hiển thị trên app IPTV cho các trận sắp diễn ra chưa mở luồng
 PLACEHOLDER_STREAM = "https://banhdatv.live/upcoming.m3u8"
 
 HEADERS = {
@@ -38,7 +36,6 @@ def fetch_get(session, url):
 
 
 def get_generation(session):
-    """Lấy mã generation hiện tại từ trang chủ banhdatv.live."""
     try:
         res = fetch_get(session, BASE_URL)
         print(f"Home status: {res.status_code}")
@@ -50,11 +47,10 @@ def get_generation(session):
     return ""
 
 
-def fetch_matches_by_date(session, date_str, generation=""):
-    """Gọi API lịch thi đấu theo từng ngày (scope=YYYY-MM-DD)."""
-    urls = [f"{BASE_URL}/api/calendar/v1/live?scope={date_str}"]
+def fetch_home_fixtures(session, generation=""):
+    urls = [f"{BASE_URL}/api/calendar/v1/live?scope=home"]
     if generation:
-        urls.insert(0, f"{BASE_URL}/api/calendar/v1/live?scope={date_str}&generation={generation}")
+        urls.insert(0, f"{BASE_URL}/api/calendar/v1/live?scope=home&generation={generation}")
 
     for url in urls:
         try:
@@ -63,8 +59,11 @@ def fetch_matches_by_date(session, date_str, generation=""):
             if res.status_code == 200:
                 data = res.json()
                 fixtures = data.get("fixture_patches") or data.get("fixtures") or []
+                print(f"Dates VN in payload: {data.get('dates_vn')} | Fixtures: {len(fixtures)}")
                 if fixtures:
                     return fixtures
+            else:
+                print(f"Response body ({res.status_code}): {res.text[:300]}")
         except Exception as e:
             print(f"Loi goi {url}: {e}")
     return []
@@ -89,6 +88,7 @@ def main():
     now_vn = datetime.now(VN_TZ)
     today_str = now_vn.strftime("%Y-%m-%d")
     tomorrow_str = (now_vn + timedelta(days=1)).strftime("%Y-%m-%d")
+    allowed_dates = {today_str, tomorrow_str}
 
     m3u_lines = [
         "#EXTM3U",
@@ -99,19 +99,8 @@ def main():
     generation = get_generation(session)
     print(f"Generation: {generation[:16]}..." if generation else "Khong tim thay generation")
 
-    raw_matches = []
-    seen_ids = set()
+    raw_matches = fetch_home_fixtures(session, generation)
 
-    for d_str in (today_str, tomorrow_str):
-        items = fetch_matches_by_date(session, d_str, generation)
-        print(f"Ngay {d_str}: nhan {len(items)} tran.")
-        for it in items:
-            mid = str(it.get("planned_match_id") or it.get("id") or "")
-            if mid and mid not in seen_ids:
-                seen_ids.add(mid)
-                raw_matches.append(it)
-
-    # Sắp xếp ưu tiên trận đang LIVE lên đầu, sau đó theo giờ đá tăng dần
     def sort_key(item):
         status = str(item.get("status") or "").lower()
         is_live = 0 if status == "live" else 1
@@ -125,8 +114,14 @@ def main():
 
     for item in raw_matches:
         status = str(item.get("status") or "").lower()
-        # Bỏ qua các trận đã kết thúc (finished)
         if status in ("finished", "ended", "ft", "cancelled", "postponed"):
+            continue
+
+        dt_vn = parse_vn_datetime(item.get("kickoff_utc"), item.get("date_vn"))
+        date_vn = str(item.get("date_vn") or dt_vn.strftime("%Y-%m-%d"))[:10]
+
+        # Giữ trận đang live hoặc thuộc hôm nay / ngày mai
+        if status != "live" and date_vn not in allowed_dates:
             continue
 
         media = item.get("media") if isinstance(item.get("media"), dict) else {}
@@ -135,8 +130,6 @@ def main():
         home = item.get("home_label") or item.get("home_name") or "Home"
         away = item.get("away_label") or item.get("away_name") or "Away"
         league = item.get("competition_name") or "Bóng đá trực tiếp"
-
-        dt_vn = parse_vn_datetime(item.get("kickoff_utc"), item.get("date_vn"))
         time_label = dt_vn.strftime("%H:%M %d/%m")
 
         badge_path = item.get("home_badge_url") or ""
@@ -158,7 +151,6 @@ def main():
             group_name = f"🔴 ĐANG DIỄN RA | {league}"
             live_count += 1
         else:
-            # Trận sắp diễn ra trong hôm nay hoặc ngày mai
             stream_url = PLACEHOLDER_STREAM
             channel_name = f"{time_label} ⚽ {home} vs {away}"
             group_name = f"📅 SẮP DIỄN RA | {league}"
