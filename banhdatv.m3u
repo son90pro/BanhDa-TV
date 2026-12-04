@@ -1,15 +1,7 @@
 #EXTM3U
-#EXTM3U-UPDATED: 2026-12-04 15:56:49 (GMT+7)
-#EXTINF:-1 tvg-logo="" group-title="📅 SẮP DIỄN RA | V.League 1",18:00 04/12 ⚽ Công an TP.HCM vs Nam Định
-https://banhdatv.live/upcoming.m3u8
-#EXTINF:-1 tvg-logo="https://banhdatv.live/static/img/calendar-src/2dfca55e724a882d8f1d80d5.webp?v=eff6961dccb497a45e013738a7bf109018890fe94fbccf315c9d73ddb97d2539" group-title="📅 SẮP DIỄN RA | FIFA U17 World Cup",20:00 04/12 ⚽ U17 Mali vs U17 Venezuela
-https://banhdatv.live/upcoming.m3u8
-#EXTINF:-1 tvg-logo="https://banhdatv.live/static/img/calendar-src/aaae2e814c0cc88bced03005.webp?v=782fe422e858c5dce5d98315dd51566df79e71e66528c490b99d6706808f8c1e" group-title="📅 SẮP DIỄN RA | FIFA U17 World Cup",21:00 04/12 ⚽ U17 Hy Lạp vs U17 Senegal
-https://banhdatv.live/upcoming.m3u8
-#EXTINF:-1 tvg-logo="https://banhdatv.live/static/img/calendar-src/a969c91ac49c3c5fa7054dfc.webp?v=f064fb5dc1467ccfe1aefb8bfebba32fe2407b3d82327a99848cef4f4fa0a365" group-title="📅 SẮP DIỄN RA | FIFA U17 World Cup",22:00 04/12 ⚽ U17 Serbia vs U17 Pháp
-https://banhdatv.live/upcoming.m3u8
-#EXTINF:-1 tvg-logo="https://banhdatv.live/static/img/calendar-src/c274a804427939975ce2eea0.webp?v=8fb3ce6cb16c534c0d5a81a076012c5bdab5cdf662392f3b178171eec170102f" group-title="📅 SẮP DIỄN RA | FIFA U17 World Cup",23:00 04/12 ⚽ U17 Nhật Bản vs U17 Colombia
-https://banhdatv.live/upcoming.m3u8
+#EXTM3U-UPDATED: 2026-12-05 00:39:55 (GMT+7)
+#EXTINF:-1 tvg-logo="https://banhdatv.live/static/img/calendar-src/c274a804427939975ce2eea0.webp?v=8fb3ce6cb16c534c0d5a81a076012c5bdab5cdf662392f3b178171eec170102f" group-title="🔴 ĐANG DIỄN RA | FIFA U17 World Cup",23:00 04/12 🔥 [LIVE 68'] U17 Nhật Bản 2-1 U17 Colombia
+https://banhdatv.live/media/calendar/c3902ed0-928a-52ef-880f-2e581f7039f5/7dcb4666-39c4-491a-946f-16905d498a8d/93abb691-089f-4ee4-b055-62e4c2d2b01d/index.m3u8
 #EXTINF:-1 tvg-logo="" group-title="📅 SẮP DIỄN RA | Bundesliga",02:30 05/12 ⚽ Bayern Munich vs Paderborn
 https://banhdatv.live/upcoming.m3u8
 #EXTINF:-1 tvg-logo="" group-title="📅 SẮP DIỄN RA | Serie A",02:45 05/12 ⚽ Bologna vs AS Roma
@@ -49,4 +41,54 @@ https://banhdatv.live/upcoming.m3u8
 #EXTINF:-1 tvg-logo="" group-title="📅 SẮP DIỄN RA | La Liga",22:15 05/12 ⚽ Rayo Vallecano vs Levante
 https://banhdatv.live/upcoming.m3u8
 #EXTINF:-1 tvg-logo="" group-title="📅 SẮP DIỄN RA | Ligue 1",23:15 05/12 ⚽ Lille vs Auxerre
+https://banhdatv.live/upcoming.m3u8
+#EXTINF:-1 tvg-logo="" group-title="📅 SẮP DIỄN RA | Serie A",00:00 06/12 ⚽ Frosinone vs Inter Milan
+https://banhdatv.live/upcoming.m3u8
+#EXTINF:-1 tvg-logo="https://banhdatv.live/static/img/calendar-src/6b10fd165dfca1a0fcc9c1f9.webp?v=0ae508c78eb48a3efcae6a16cb0073d8f29518e9b0f2a0f6a26ba7629e48ff3b" group-title="📅 SẮP DIỄN RA | Premier League",00:30 06/12 ⚽ Nottingham Forest vs Brighton
+https://banhdatv.live/upcoming.m3u8
+#EXTINF:-1 tvg-logo="https://banhdatv.live/static/img/calendar-src/29df3c3e692756ed11191f16.webp?v=236833166767eb6cbce13179cf92338ab89c7bea9c836aa2d05581df6acf110a" group-title="📅 SẮP DIỄN RA | La Liga",00:30 06/12 ⚽ Villarreal vs Real Sociedad
+https://banhdatv.live/upcoming.m3u8
+#EXTINF:-1 tvg-logo="" group-title="📅 SẮP DIỄN RA | Bundesliga",00:30 06/12 ⚽ Frankfurt vs Werder Bremen
+https://banhdatv.live/upcoming.m3u8
+#EXTINF:-1 tvg-logo="" group-title="📅 SẮP DIỄN RA | Serie A",02:45 06/12 ⚽ Napoli vs Lecce
+https://banhdatv.live/upcoming.m3u8
+#EXTINF:-1 tvg-logo="" group-title="📅 SẮP DIỄN RA | Ligue 1",02:45 06/12 ⚽ Paris FC vs Le Mans
+https://banhdatv.live/upcoming.m3u8
+#EXTINF:-1 tvg-logo="" group-title="📅 SẮP DIỄN RA | Ligue 1",02:45 06/12 ⚽ Strasbourg vs Lorient
+https://banhdatv.live/upcoming.m3u8
+#EXTINF:-1 tvg-logo="https://banhdatv.live/static/img/calendar-src/23ee7fc3152e5f1f3fba403c.webp?v=eb43dba09422c8a99ab9ac04d8118df466752d0a95b9d8c27068e39ca1cd75fa" group-title="📅 SẮP DIỄN RA | Ligue 1",02:45 06/12 ⚽ Monaco vs Angers
+https://banhdatv.live/upcoming.m3u8
+#EXTINF:-1 tvg-logo="" group-title="📅 SẮP DIỄN RA | Ligue 1",02:45 06/12 ⚽ Lens vs Le Havre
+https://banhdatv.live/upcoming.m3u8
+#EXTINF:-1 tvg-logo="https://banhdatv.live/static/img/calendar-src/0f505b163fa0509dcf80e92c.webp?v=d283457649ca632d53f7f62274b3484784a809860ea93e68e050a795d975d9d0" group-title="📅 SẮP DIỄN RA | Premier League",03:00 06/12 ⚽ Brentford vs Man City
+https://banhdatv.live/upcoming.m3u8
+#EXTINF:-1 tvg-logo="https://banhdatv.live/static/img/calendar-src/11b7412d8d992c5f48a6e53d.webp?v=50ecf5be2263282c0dd7270d25884ffa37dcde693d116540de2b90fb4a40ad60" group-title="📅 SẮP DIỄN RA | La Liga",03:00 06/12 ⚽ Barcelona vs Celta Vigo
+https://banhdatv.live/upcoming.m3u8
+#EXTINF:-1 tvg-logo="" group-title="📅 SẮP DIỄN RA | V.League 1",18:00 06/12 ⚽ Ninh Bình vs Công an Hà Nội
+https://banhdatv.live/upcoming.m3u8
+#EXTINF:-1 tvg-logo="" group-title="📅 SẮP DIỄN RA | V.League 1",18:00 06/12 ⚽ Sông Lam Nghệ An vs Thanh Hóa
+https://banhdatv.live/upcoming.m3u8
+#EXTINF:-1 tvg-logo="" group-title="📅 SẮP DIỄN RA | Serie A",18:30 06/12 ⚽ Genoa vs Torino
+https://banhdatv.live/upcoming.m3u8
+#EXTINF:-1 tvg-logo="" group-title="📅 SẮP DIỄN RA | V.League 1",19:15 06/12 ⚽ Hà Nội FC vs Hải Phòng
+https://banhdatv.live/upcoming.m3u8
+#EXTINF:-1 tvg-logo="" group-title="📅 SẮP DIỄN RA | La Liga",20:00 06/12 ⚽ Osasuna vs Elche
+https://banhdatv.live/upcoming.m3u8
+#EXTINF:-1 tvg-logo="https://banhdatv.live/static/img/calendar-src/b0fafd8e525cfa8404c7034d.webp?v=bea7bac6d74e3af53ac19737e8e89281917838e3477c62dce2c905cf6f88e35f" group-title="📅 SẮP DIỄN RA | Premier League",21:00 06/12 ⚽ Everton vs Fulham
+https://banhdatv.live/upcoming.m3u8
+#EXTINF:-1 tvg-logo="https://banhdatv.live/static/img/calendar-src/2c9ad1ba2f31d31c990f6390.webp?v=8e32f1bad8dedcc9ac26585d8d206f581eaf6d22506a2fd96ce7044af7572275" group-title="📅 SẮP DIỄN RA | Premier League",21:00 06/12 ⚽ Newcastle vs Sunderland
+https://banhdatv.live/upcoming.m3u8
+#EXTINF:-1 tvg-logo="" group-title="📅 SẮP DIỄN RA | Serie A",21:00 06/12 ⚽ Lazio vs Atalanta
+https://banhdatv.live/upcoming.m3u8
+#EXTINF:-1 tvg-logo="" group-title="📅 SẮP DIỄN RA | Ligue 1",21:00 06/12 ⚽ Troyes vs Lyon
+https://banhdatv.live/upcoming.m3u8
+#EXTINF:-1 tvg-logo="" group-title="📅 SẮP DIỄN RA | Bundesliga",21:30 06/12 ⚽ Schalke 04 vs Dortmund
+https://banhdatv.live/upcoming.m3u8
+#EXTINF:-1 tvg-logo="" group-title="📅 SẮP DIỄN RA | La Liga",22:15 06/12 ⚽ Athletic Bilbao vs Real Madrid
+https://banhdatv.live/upcoming.m3u8
+#EXTINF:-1 tvg-logo="" group-title="📅 SẮP DIỄN RA | Ligue 1",23:15 06/12 ⚽ Rennes vs Brest
+https://banhdatv.live/upcoming.m3u8
+#EXTINF:-1 tvg-logo="" group-title="📅 SẮP DIỄN RA | Premier League",23:30 06/12 ⚽ Tottenham vs Arsenal
+https://banhdatv.live/upcoming.m3u8
+#EXTINF:-1 tvg-logo="" group-title="📅 SẮP DIỄN RA | Bundesliga",23:30 06/12 ⚽ Elversberg vs Stuttgart
 https://banhdatv.live/upcoming.m3u8
